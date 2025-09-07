@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mix & Match Outfits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #f5f5f5 0%, #d1d5db 50%, #ffffff 100%);
+      min-height: 100vh;
+      background-attachment: fixed;
+    }
+    .item-selected {
+      border: 3px solid #6b7280;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .figure {
+      transition: all 0.3s ease;
+      transform: scale(1);
+    }
+    .figure:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .card {
+      background: linear-gradient(145deg, #ffffff 0%, #f9fafb 100%);
+      border: 1px solid #e5e7eb;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #9ca3af 0%, #6b7280 100%);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #6b7280 0%, #374151 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+    }
+    .btn-secondary {
+      background: linear-gradient(45deg, #d1d5db 0%, #9ca3af 100%);
+      color: #374151;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: linear-gradient(45deg, #9ca3af 0%, #6b7280 100%);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+    }
+    .btn-accent {
+      background: linear-gradient(45deg, #e5e7eb 0%, #d1d5db 100%);
+      color: #374151;
+      transition: all 0.3s ease;
+    }
+    .btn-accent:hover {
+      background: linear-gradient(45deg, #d1d5db 0%, #9ca3af 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(209, 213, 219, 0.3);
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+  <header class="bg-gradient-to-r from-gray-600 to-gray-700 text-white p-6 text-center shadow-lg">
+    <h1 class="text-4xl font-bold tracking-wide">FitPick</h1>
+    <p class="text-lg mt-2 opacity-90">Create your perfect outfit combination with style</p>
+  </header>
+
+  <main class="container mx-auto p-6">
+    <!-- Preview Section -->
+    <section class="card rounded-xl p-8 mb-10 shadow-2xl">
+      <h2 class="text-2xl font-semibold mb-6 text-center text-gray-700">Your Outfit Preview</h2>
+      <div id="preview" class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center justify-items-center">
+        <div id="hijab-preview" class="text-center">
+          <p class="text-gray-600 font-medium">Hijab</p>
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/22f0801f-4a7e-4d9a-995f-775c3bd4e3f1.png" alt="Blank hijab silhouette" class="border-2 border-gray-200 rounded-xl shadow-lg w-48 h-60 object-cover" />
+        </div>
+        <div id="top-preview" class="text-center">
+          <p class="text-gray-600 font-medium">Top</p>
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5892eb0c-b4ac-44cf-ac80-e1c5e74ffd45.png" alt="Blank top silhouette" class="border-2 border-gray-200 rounded-xl shadow-lg w-48 h-60 object-cover" />
+        </div>
+        <div id="bottom-preview" class="text-center">
+          <p class="text-gray-600 font-medium">Bottom</p>
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/10597cbb-9389-4256-bf5c-4c6b286fc874.png" alt="Blank bottom silhouette" class="border-2 border-gray-200 rounded-xl shadow-lg w-48 h-60 object-cover" />
+        </div>
+        <div id="shoes-preview" class="text-center">
+          <p class="text-gray-600 font-medium">Shoes</p>
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/50732165-6b52-4591-bea4-022ea2eda271.png" alt="Blank shoes silhouette" class="border-2 border-gray-200 rounded-xl shadow-lg w-48 h-60 object-cover" />
+        </div>
+      </div>
+      <div class="text-center mt-8 flex justify-center space-x-4">
+        <button onclick="randomMix()" class="btn-secondary px-8 py-3 rounded-xl font-semibold">Random Mix</button>
+        <button onclick="resetOutfit()" class="btn-accent px-8 py-3 rounded-xl font-semibold">Reset</button>
+        <button onclick="saveOutfit()" class="btn-primary px-8 py-3 rounded-xl font-semibold">Save Outfit</button>
+      </div>
+    </section>
+
+    <!-- Selection Sections -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Hijab -->
+      <div class="card rounded-xl p-6 shadow-lg">
+        <h3 class="text-xl font-semibold mb-6 text-gray-700 text-center">Hijab</h3>
+        <div id="hijabs-list" class="grid grid-cols-2 gap-4">
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('hijab', 0)">
+            <img src="13fce656-6025-4a64-a9b7-6d0977d17e21.jpeg" alt="Pashmina cream hijab" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Pashmina Cream</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('hijab', 1)">
+            <img src="Slate Grey - Modal Plain Hijab - Standard (30x70 in).jpeg" alt="Pashmina abu-abu hijab" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Pashmina Abu-abu</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('hijab', 2)">
+            <img src="aefa121d-df79-4447-9d51-a47e8946b54a.jpeg" alt="Pashmina hitam hijab" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Pashmina Hitam</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Top -->
+      <div class="card rounded-xl p-6 shadow-lg">
+        <h3 class="text-xl font-semibold mb-6 text-gray-700 text-center">Top</h3>
+        <div id="tops-list" class="grid grid-cols-2 gap-4">
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('top', 0)">
+            <img src="06e6edac-8557-44cc-b91b-0201e6894a3f.jpeg" alt="Kemeja putih" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Kemeja Putih</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('top', 1)">
+            <img src="70e5e7ce-cf8d-471b-8a28-4522a84b1471.jpeg" alt="Kemeja pink" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Kemeja Pink</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('top', 2)">
+            <img src="Seka Basics - Sweater Crewneck Logo Misty Grey (Abu Misty).jpeg" alt="Sweater abu-abu oversized" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Sweater Abu-abu Oversized</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('top', 3)">
+            <img src="Oversize Striped Sweatshirt - Women's Round Neck Long Sleeve Pullover, Harajuku Casual Tops for.jpeg" alt="Sweater garis-garis horizontal hijau putih" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Sweater Garis Hijau Putih</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('top', 4)">
+            <img src="c78cf3e5-0d13-4685-ae64-c47212ad42dc.jpeg" alt="Kemeja biru garis-garis putih vertikal" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Kemeja Biru Garis Putih</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="card rounded-xl p-6 shadow-lg">
+        <h3 class="text-xl font-semibold mb-6 text-gray-700 text-center">Bottom</h3>
+        <div id="bottoms-list" class="grid grid-cols-2 gap-4">
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('bottom', 0)">
+            <img src="ff3a9af1-b9e4-4fe2-a95a-1b7ed735b885.jpeg" alt="Celana cargo hitam" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Celana Cargo Hitam</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('bottom', 1)">
+            <img src="1d52f111-2169-4def-8c58-d18f70085183.jpeg" alt="Celana kulot putih" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Celana Kulot Putih</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('bottom', 2)">
+            <img src="d526c1b2-ec8e-4465-bf87-18fab1dc665f.jpeg" alt="Celana jeans kulot biru denim" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Celana Jeans Kulot Biru</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Shoes -->
+      <div class="card rounded-xl p-6 shadow-lg">
+        <h3 class="text-xl font-semibold mb-6 text-gray-700 text-center">Shoes</h3>
+        <div id="shoes-list" class="grid grid-cols-2 gap-4">
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('shoes', 0)">
+            <img src="8f45eb1d-6d06-427c-b00e-4efef5ca5ded.jpeg" alt="Sneakers putih" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Sneakers Putih</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('shoes', 1)">
+            <img src="9e8d6ad2-e9c5-486c-a887-b03665931346.jpeg" alt="Sepatu model Mary Jane warna putih tulang" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Mary Jane Putih Tulang</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('shoes', 2)">
+            <img src="6ad12041-cd46-49cc-ae29-093fd93d5c65.jpeg" alt="Sepatu model ballet berwarna light pink" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Ballet Light Pink</figcaption>
+          </figure>
+          <figure class="figure cursor-pointer rounded-xl overflow-hidden" onclick="selectItem('shoes', 3)">
+            <img src="PNG.jpeg" alt="Converse biru" class="w-full h-40 object-cover border-2 border-transparent hover:border-gray-400" />
+            <figcaption class="bg-gray-100 p-2 text-center text-sm font-medium text-gray-600">Converse Biru</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gradient-to-r from-gray-700 to-gray-800 text-white p-6 text-center mt-12 shadow-lg">
+    <p class="text-sm opacity-90">© 2023 FitPick. Style with elegance!</p>
+  </footer>
+
+  <script>
+    const outfits = {
+      hijab: [
+        { src: '13fce656-6025-4a64-a9b7-6d0977d17e21.jpeg', alt: 'Pashmina cream hijab', name: 'Pashmina Cream' },
+        { src: 'Slate Grey - Modal Plain Hijab - Standard (30x70 in).jpeg', alt: 'Pashmina abu-abu hijab', name: 'Pashmina Abu-abu' },
+        { src: 'aefa121d-df79-4447-9d51-a47e8946b54a.jpeg', alt: 'Pashmina hitam hijab', name: 'Pashmina Hitam' }
+      ],
+      top: [
+        { src: '06e6edac-8557-44cc-b91b-0201e6894a3f.jpeg', alt: 'Kemeja putih', name: 'Kemeja Putih' },
+        { src: '70e5e7ce-cf8d-471b-8a28-4522a84b1471.jpeg', alt: 'Kemeja pink', name: 'Kemeja Pink' },
+        { src: 'Seka Basics - Sweater Crewneck Logo Misty Grey (Abu Misty).jpeg', alt: 'Sweater abu-abu oversized', name: 'Sweater Abu-abu Oversized' },
+        { src: 'Oversize Striped Sweatshirt - Women\'s Round Neck Long Sleeve Pullover, Harajuku Casual Tops for.jpeg', alt: 'Sweater garis-garis horizontal hijau putih', name: 'Sweater Garis Hijau Putih' },
+        { src: 'c78cf3e5-0d13-4685-ae64-c47212ad42dc.jpeg', alt: 'Kemeja biru garis-garis putih vertikal', name: 'Kemeja Biru Garis Putih' }
+      ],
+      bottom: [
+        { src: 'ff3a9af1-b9e4-4fe2-a95a-1b7ed735b885.jpeg', alt: 'Celana cargo hitam', name: 'Celana Cargo Hitam' },
+        { src: '1d52f111-2169-4def-8c58-d18f70085183.jpeg', alt: 'Celana kulot putih', name: 'Celana Kulot Putih' },
+        { src: 'd526c1b2-ec8e-4465-bf87-18fab1dc665f.jpeg', alt: 'Celana jeans kulot biru denim', name: 'Celana Jeans Kulot Biru' }
+      ],
+      shoes: [
+        { src: '8f45eb1d-6d06-427c-b00e-4efef5ca5ded.jpeg', alt: 'Sneakers putih', name: 'Sneakers Putih' },
+        { src: '9e8d6ad2-e9c5-486c-a887-b03665931346.jpeg', alt: 'Sepatu model Mary Jane warna putih tulang', name: 'Mary Jane Putih Tulang' },
+        { src: '6ad12041-cd46-49cc-ae29-093fd93d5c65.jpeg', alt: 'Sepatu model ballet berwarna light pink', name: 'Ballet Light Pink' },
+        { src: 'PNG.jpeg', alt: 'Converse biru', name: 'Converse Biru' }
+      ]
+    };
+
+    let selected = {
+      hijab: null,
+      top: null,
+      bottom: null,
+      shoes: null
+    };
+
+    function selectItem(category, index) {
+      selected[category] = outfits[category][index];
+      updatePreview();
+      const list = document.getElementById(category + 's-list');
+      list.querySelectorAll('figure').forEach((fig, i) => {
+        fig.classList.toggle('item-selected', i === index);
+      });
+    }
+
+    function updatePreview() {
+      for (const cat in selected) {
+        const previewImg = document.querySelector(`#${cat}-preview img`);
+        if (selected[cat]) {
+          previewImg.src = selected[cat].src;
+          previewImg.alt = selected[cat].alt;
+        } else {
+          previewImg.src = 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d9450a77-87f8-4671-b98d-b9a69241783a.png' + cat;
+          previewImg.alt = `Blank ${cat} silhouette`;
+        }
+      }
+    }
+
+    function randomMix() {
+      for (const cat in outfits) {
+        const randIndex = Math.floor(Math.random() * outfits[cat].length);
+        selected[cat] = outfits[cat][randIndex];
+      }
+      updatePreview();
+      document.querySelectorAll('.item-selected').forEach(fig => fig.classList.remove('item-selected'));
+    }
+
+    function resetOutfit() {
+      selected = { hijab: null, top: null, bottom: null, shoes: null };
+      updatePreview();
+      document.querySelectorAll('.item-selected').forEach(fig => fig.classList.remove('item-selected'));
+    }
+
+    function saveOutfit() {
+      let description = 'Outfit: ';
+      for (const cat in selected) {
+        if (selected[cat]) {
+          description += `${selected[cat].name} (${cat}), `;
+        }
+      }
+      alert(description.slice(0, -2));
+    }
+  </script>
+</body>
+</html>
+</content>
+</create_file>
+
+<attempt_completion>
